@@ -4,179 +4,641 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Star Within You ⭐</title>
+<meta name="theme-color" content="#10162d">
+<title>The Star Within You</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #f5dca0;
+  --soft: #d8d5e5;
+  --navy: #10162d;
+  --panel: #1b2543;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   font-family: Georgia, serif;
   color: #fff5dc;
-  background: radial-gradient(ellipse at top, #26345c, #10152d 55%, #080c1c);
-  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, #34436b 0%, transparent 48%),
+    linear-gradient(160deg, #101a36, #090e20 75%);
   overflow-x: hidden;
-}
-
-main {
-  max-width: 520px;
-  margin: auto;
-  padding: 55px 22px;
-  position: relative;
-  z-index: 1;
-}
-
-h1 {
-  font-size: 34px;
-  font-weight: normal;
-  letter-spacing: 3px;
-  color: #f5dca0;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  color: #c9c6d9;
-  font-style: italic;
-  line-height: 1.7;
-}
-
-.instruction {
-  margin: 42px 0 20px;
-  color: #e4d5b5;
-}
-
-.stars {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin: 25px 0;
-}
-
-.star {
-  background: #ffffff0d;
-  border: 1px solid #d9c58a66;
-  border-radius: 18px;
-  padding: 23px 10px;
-  color: #f6dfa5;
-  font-size: 30px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.star:active { transform: scale(.94); }
-
-.star span {
-  display: block;
-  font-size: 12px;
-  margin-top: 10px;
-  color: #ddd5e8;
-}
-
-.message {
-  min-height: 95px;
-  padding: 22px 14px;
-  line-height: 1.7;
-  color: #f7e9c9;
-}
-
-.final {
-  display: none;
-  padding: 26px 15px;
-  border-top: 1px solid #d9c58a66;
-  margin-top: 25px;
-  animation: appear 1.5s ease;
-}
-
-.final h2 {
-  color: #f5dca0;
-  font-weight: normal;
-}
-
-.quote {
-  font-size: 23px;
-  line-height: 1.6;
-  font-style: italic;
 }
 
 button {
   font-family: inherit;
+  cursor: pointer;
 }
 
-@keyframes appear {
-  from {opacity:0; transform:translateY(12px);}
-  to {opacity:1; transform:translateY(0);}
-}
-
-.sky-star {
+.sky {
   position: fixed;
-  color: #fff1bd;
-  opacity: .7;
-  animation: twinkle 3s infinite alternate;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
+  z-index: 0;
+}
+
+.sky i {
+  position: absolute;
+  color: var(--gold);
+  font-style: normal;
+  animation: twinkle 3s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  from {opacity:.2; transform:scale(.8);}
-  to {opacity:1; transform:scale(1.2);}
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+
+main {
+  width: min(100%, 560px);
+  margin: auto;
+  padding: 28px 20px 70px;
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  display: none;
+  min-height: 75vh;
+  text-align: center;
+  padding-top: 40px;
+  animation: appear .8s ease;
+}
+
+section.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(32px, 8vw, 46px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+h2 {
+  font-size: 27px;
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.subtitle {
+  color: var(--soft);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.moon {
+  width: 145px;
+  height: 145px;
+  margin: 35px auto;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 22px #f5dca066);
+}
+
+.moon svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+.primary, .secondary {
+  border-radius: 30px;
+  padding: 14px 24px;
+  border: 1px solid var(--gold);
+  font-size: 15px;
+  transition: .25s;
+}
+
+.primary {
+  background: var(--gold);
+  color: #17203a;
+}
+
+.secondary {
+  color: var(--gold);
+  background: #ffffff0b;
+}
+
+.primary:active, .secondary:active {
+  transform: scale(.96);
+}
+
+.small {
+  font-size: 12px;
+  color: #bdbbd0;
+  margin-top: 24px;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.nav button {
+  background: #ffffff0c;
+  color: var(--soft);
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.constellation {
+  position: relative;
+  margin: 28px auto;
+  min-height: 260px;
+  border: 1px solid #d8c58a40;
+  border-radius: 24px;
+  background: radial-gradient(circle, #34436b55, #17213d);
+  overflow: hidden;
+}
+
+.constellation svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.star-button {
+  position: absolute;
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  color: var(--gold);
+  font-size: 31px;
+  padding: 8px;
+  text-shadow: 0 0 18px #f5dca0;
+  animation: twinkle 2.5s infinite alternate;
+}
+
+.star-button span {
+  display: block;
+  font-size: 10px;
+  color: var(--soft);
+  text-shadow: none;
+}
+
+.star-message {
+  min-height: 85px;
+  padding: 15px;
+  color: var(--soft);
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.memory {
+  text-align: left;
+  background: linear-gradient(135deg, #273454, #17213b);
+  border: 1px solid #d7c58a55;
+  border-radius: 17px;
+  padding: 19px;
+  color: #fff5dc;
+  width: 100%;
+  min-height: 85px;
+  transition: .3s;
+}
+
+.memory strong {
+  display: block;
+  color: var(--gold);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.memory p {
+  display: none;
+  color: var(--soft);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.memory.open p {
+  display: block;
+  animation: appear .5s ease;
+}
+
+.chess-board {
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin: 25px auto;
+  border: 5px solid #c5a96c;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  font-size: clamp(17px, 5vw, 29px);
+}
+
+.light { background: #e8d9b8; color: #18203b; }
+.dark { background: #53617b; color: #fff1d2; }
+.target { box-shadow: inset 0 0 0 4px #f1c96a; }
+
+.chess-info {
+  color: var(--soft);
+  line-height: 1.7;
+  min-height: 55px;
+}
+
+.final-star {
+  font-size: 100px;
+  color: var(--gold);
+  text-shadow: 0 0 35px #f5dca0;
+  animation: float 3s infinite ease-in-out;
+}
+
+.quote {
+  font-size: 25px;
+  color: var(--gold);
+  font-style: italic;
+  line-height: 1.7;
+  margin: 25px 0;
+}
+
+.footer {
+  margin-top: 35px;
+  color: #aaa9bf;
+  font-size: 11px;
 }
 </style>
 </head>
+
 <body>
 
-<div class="sky-star" style="top:12%;left:12%">✦</div>
-<div class="sky-star" style="top:25%;right:13%">✧</div>
-<div class="sky-star" style="top:65%;left:7%">✦</div>
-<div class="sky-star" style="top:82%;right:9%">✧</div>
+<div class="sky" id="sky"></div>
 
 <main>
+
+<!-- 01: WELCOME -->
+<section id="welcome" class="active">
+
+  <p class="subtitle">A little universe made just for you</p>
+
   <h1>The Star Within You</h1>
+
+  <div class="moon">
+    <svg viewBox="0 0 150 150">
+      <defs>
+        <radialGradient id="moonGlow">
+          <stop stop-color="#fff5c9"/>
+          <stop offset="1" stop-color="#d5aa62"/>
+        </radialGradient>
+      </defs>
+      <circle cx="75" cy="75" r="52" fill="url(#moonGlow)"/>
+      <circle cx="98" cy="53" r="46" fill="#17213b"/>
+      <path d="M22 30 L25 40 L35 43 L25 46 L22 56 L19 46 L9 43 L19 40Z"
+        fill="#f5dca0"/>
+      <path d="M115 105 L118 113 L126 116 L118 119 L115 127 L112 119 L104 116 L112 113Z"
+        fill="#f5dca0"/>
+    </svg>
+  </div>
+
   <p class="subtitle">
-    A little universe, with a few things waiting to be discovered.
+    Some stars are meant to be discovered.<br>
+    Some stories are meant to be explored.
   </p>
 
-  <p class="instruction">Choose a star to discover its message ✨</p>
+  <button class="primary" onclick="showSection('universe')">
+    Enter this universe ✨
+  </button>
 
-  <div class="stars">
-    <button class="star" onclick="reveal(0,this)">✦<span>Dreams</span></button>
-    <button class="star" onclick="reveal(1,this)">✧<span>Creativity</span></button>
-    <button class="star" onclick="reveal(2,this)">✦<span>Strength</span></button>
-    <button class="star" onclick="reveal(3,this)">✧<span>Your journey</span></button>
+  <p class="small">A little journey awaits you.</p>
+</section>
+
+
+<!-- 02: UNIVERSE -->
+<section id="universe">
+
+  <h2>A Universe of Dreams</h2>
+
+  <p class="subtitle">
+    Four little stars. Four hidden thoughts.<br>
+    Touch each one to discover its message.
+  </p>
+
+  <div class="constellation">
+
+    <svg viewBox="0 0 350 260">
+      <path d="M65 70 L175 45 L270 100 L180 195 L65 70"
+        fill="none" stroke="#e9d39b" stroke-width="1"
+        stroke-dasharray="4 5" opacity=".6"/>
+      <path d="M175 45 L180 195" stroke="#e9d39b"
+        stroke-width="1" opacity=".3"/>
+    </svg>
+
+    <button class="star-button"
+      style="left:12%;top:13%"
+      onclick="revealStar(0)">
+      ✦<span>Dreams</span>
+    </button>
+
+    <button class="star-button"
+      style="left:45%;top:3%"
+      onclick="revealStar(1)">
+      ✧<span>Ideas</span>
+    </button>
+
+    <button class="star-button"
+      style="right:9%;top:26%"
+      onclick="revealStar(2)">
+      ✦<span>Hope</span>
+    </button>
+
+    <button class="star-button"
+      style="left:43%;bottom:8%"
+      onclick="revealStar(3)">
+      ✧<span>Journey</span>
+    </button>
+
   </div>
 
-  <div class="message" id="message">
-    Every star has a story. Tap one to begin yours.
+  <div class="star-message" id="starMessage">
+    Your universe is waiting. Choose a star.
   </div>
 
-  <section class="final" id="final">
-    <h2>And now, one last thing...</h2>
-    <p class="quote">
-      I admire not the stars you chase,
-      but the soul that makes you one.
-    </p>
-    <p>Never stop being the person you dream of becoming. ⭐</p>
-  </section>
+  <button class="secondary" onclick="showSection('mind')">
+    Continue your journey →
+  </button>
+
+</section>
+
+
+<!-- 03: THE MIND -->
+<section id="mind">
+
+  <h2>The Mind Behind the Dreams</h2>
+
+  <p class="subtitle">
+    There is more to a person than what the world can see.
+  </p>
+
+  <div class="cards">
+
+    <button class="memory" onclick="this.classList.toggle('open')">
+      <strong>✧ A creative mind</strong>
+      <span>Tap to discover</span>
+      <p>
+        You can imagine something that doesn't exist
+        and give it a place in the world.
+        That is a beautiful kind of creativity.
+      </p>
+    </button>
+
+    <button class="memory" onclick="this.classList.toggle('open')">
+      <strong>✦ A curious soul</strong>
+      <span>Tap to discover</span>
+      <p>
+        Keep asking questions, exploring new ideas
+        and finding possibilities where others
+        might see an ending.
+      </p>
+    </button>
+
+    <button class="memory" onclick="this.classList.toggle('open')">
+      <strong>✧ The courage to build</strong>
+      <span>Tap to discover</span>
+      <p>
+        Every great creation starts somewhere.
+        Never underestimate the beauty of trying,
+        learning and beginning again.
+      </p>
+    </button>
+
+  </div>
+
+  <button class="secondary" onclick="showSection('chess')">
+    Discover the next world →
+  </button>
+
+</section>
+
+
+<!-- 04: CHESS -->
+<section id="chess">
+
+  <h2>The Chess Universe</h2>
+
+  <p class="subtitle">
+    Every move is a possibility.<br>
+    Every idea can become something extraordinary.
+  </p>
+
+  <div style="font-size:65px;color:#f5dca0;margin:15px">
+    ♞
+  </div>
+
+  <p class="chess-info" id="chessInfo">
+    Guide the knight through the board.<br>
+    Find the golden destination!
+  </p>
+
+  <div class="chess-board" id="board"></div>
+
+  <button class="secondary" onclick="resetChess()">
+    Restart the challenge
+  </button>
+
+  <p class="small">
+    A little reminder: every journey is made one move at a time.
+  </p>
+
+  <button class="primary" onclick="showSection('final')">
+    One last discovery ⭐
+  </button>
+
+</section>
+
+
+<!-- 05: FINAL -->
+<section id="final">
+
+  <p class="subtitle">And now, one last thing...</p>
+
+  <div class="final-star">✦</div>
+
+  <h2>A little message for you</h2>
+
+  <p class="quote">
+    I admire not the stars you chase,
+    but the soul that makes you one.
+  </p>
+
+  <p class="subtitle">
+    Never stop dreaming, creating and becoming.
+  </p>
+
+  <p style="color:#f5dca0;margin-top:45px">
+    Made with care, just for you. ✨
+  </p>
+
+  <button class="secondary" onclick="showSection('welcome')">
+    Explore the universe again
+  </button>
+
+</section>
+
+<div class="footer">
+  A universe of dreams, ideas and endless possibilities.
+</div>
+
 </main>
 
 <script>
-const messages = [
-  "Your dreams are worth pursuing, even when the path is difficult.",
-  "Your creativity allows you to imagine things that don't exist yet, and bring them to life.",
-  "There is something special about someone who keeps trying and believes in what they create.",
-  "Your journey is more than the things you achieve. It's also the person you become along the way."
+
+// Create the floating stars
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 45; i++) {
+  const star = document.createElement("i");
+  star.textContent = i % 3 === 0 ? "✦" : "·";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  star.style.fontSize = (8 + Math.random() * 13) + "px";
+  sky.appendChild(star);
+}
+
+// Navigate between sections
+function showSection(id) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+// Hidden constellation messages
+const starMessages = [
+  "Dreams are the beginning of everything beautiful. Keep believing in the possibilities ahead.",
+  "Your imagination can turn a simple thought into something that never existed before.",
+  "Even when the path is uncertain, there is always room for hope and another beginning.",
+  "The person you become along the way matters just as much as the destination."
 ];
 
-let discovered = new Set();
+let discoveredStars = [];
 
-function reveal(index, button) {
-  document.getElementById("message").textContent = messages[index];
-  button.style.background = "#c5a96b33";
-  button.style.borderColor = "#f5dca0";
-  discovered.add(index);
+function revealStar(index) {
+  document.getElementById("starMessage").textContent =
+    starMessages[index];
 
-  if (discovered.size === 4) {
-    document.getElementById("final").style.display = "block";
+  if (!discoveredStars.includes(index)) {
+    discoveredStars.push(index);
+  }
+
+  if (discoveredStars.length === 4) {
+    document.getElementById("starMessage").textContent +=
+      " ✨ You have discovered every star!";
   }
 }
+
+
+// Interactive knight challenge
+const board = document.getElementById("board");
+
+let knight = [7, 1];
+const destination = [4, 5];
+let moves = 0;
+
+function drawBoard() {
+  board.innerHTML = "";
+
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+
+      const square = document.createElement("button");
+
+      square.className = "square " +
+        ((row + col) % 2 === 0 ? "light" : "dark");
+
+      if (row === destination[0] &&
+          col === destination[1]) {
+        square.classList.add("target");
+      }
+
+      if (row === knight[0] && col === knight[1]) {
+        square.textContent = "♞";
+      } else if (row === destination[0] &&
+                 col === destination[1]) {
+        square.textContent = "✦";
+      }
+
+      square.addEventListener("click", () => moveKnight(row, col));
+
+      board.appendChild(square);
+    }
+  }
+}
+
+function moveKnight(row, col) {
+
+  const rowDiff = Math.abs(row - knight[0]);
+  const colDiff = Math.abs(col - knight[1]);
+
+  if (!((rowDiff === 2 && colDiff === 1) ||
+        (rowDiff === 1 && colDiff === 2))) {
+
+    document.getElementById("chessInfo").textContent =
+      "A knight moves in an L shape. Try another square!";
+    return;
+  }
+
+  knight = [row, col];
+  moves++;
+  drawBoard();
+
+  if (row === destination[0] && col === destination[1]) {
+    document.getElementById("chessInfo").textContent =
+      "You found the golden star! Every great journey is built one move at a time. ✨";
+  } else {
+    document.getElementById("chessInfo").textContent =
+      "Good move! Keep going. Moves: " + moves;
+  }
+}
+
+function resetChess() {
+  knight = [7, 1];
+  moves = 0;
+  drawBoard();
+
+  document.getElementById("chessInfo").textContent =
+    "Guide the knight to the golden star!";
+}
+
+drawBoard();
+
 </script>
 
 </body>
